@@ -110,6 +110,13 @@ include(PHPWG_ROOT_PATH . 'include/template.class.php');
 include(PHPWG_ROOT_PATH . 'include/cache.class.php');
 include(PHPWG_ROOT_PATH . 'include/Logger.class.php');
 
+if (defined('IN_WS'))
+{
+  // the API method name is recorded in the activity log, possibly before
+  // the web service checks it (automatic login in include/user.inc.php)
+  check_input_parameter('method', $_REQUEST, false, '/^[a-zA-Z0-9_.-]+$/');
+}
+
 $page['execution_uuid'] = generate_key(10);
 
 $persistent_cache = new PersistentFileCache();
@@ -358,8 +365,9 @@ if ( !$conf['allow_html_descriptions'] )
   add_event_handler('render_category_description', 'pwg_nl2br');
 }
 add_event_handler('render_comment_content', 'render_comment_content');
-add_event_handler('render_comment_author', 'strip_tags');
+add_event_handler('render_comment_author', 'render_comment_author');
 add_event_handler('render_tag_url', 'str2url');
+add_event_handler('render_person_url', 'str2url');
 add_event_handler('blockmanager_register_blocks', 'register_default_menubar_blocks', EVENT_HANDLER_PRIORITY_NEUTRAL-1);
 if ( !empty($conf['original_url_protection']) )
 {

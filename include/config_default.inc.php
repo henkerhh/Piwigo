@@ -879,7 +879,9 @@ $conf['activity_display_connections'] = 'all';
 // dragging an album. In milliseconds. 3 seconds by default.
 $conf['album_move_delay_before_auto_opening'] = 3*1000;
 
-// This variable is used to show or hide the template tab in the side menu
+// This variable is used to show or hide the template tab in the side menu.
+// When false, the page itself (admin.php?page=extend_for_templates) is also
+// disabled. Template extensions already configured are still applied.
 $conf['show_template_in_side_menu'] = false;
 
 // Add last calculated cache size to Dashboard Storage chart if true.
@@ -1062,8 +1064,11 @@ $conf['tiff_representative_ext'] = 'png';
 $conf['upload_form_all_types'] = false;
 
 // Size of chunks, in kilobytes. Fast connections will have better
-// performances with high values, such as 5000.
-$conf['upload_form_chunk_size'] = 500;
+// performances with high values, such as 5000. Must be smaller than the PHP
+// setting upload_max_filesize (2M by default). Each chunk is a request, and
+// each request reads the upload buffer directory: bigger chunks mean much
+// less work for the server on large files.
+$conf['upload_form_chunk_size'] = 2000;
 
 // Maximum size for a file in the upload form, in megabytes.
 $conf['upload_form_max_file_size'] = 1000;
@@ -1094,6 +1099,11 @@ $conf['checksum_compute_blocksize'] = 50;
 // _data/cache directory
 $conf['quick_search_include_sub_albums'] = false;
 
+// guest_searches_max: each search creates a row in the search table. For
+// guests, only the most recently used searches are kept, others are deleted
+// (their URL no longer works).
+$conf['guest_searches_max'] = 10000;
+
 // default configuration for search filters. It will then be configurable
 // with the configuration page. Having this setting in this file avoids to
 // duplicate it in several files
@@ -1112,6 +1122,7 @@ $conf['default_filters_views'] = array(
   'height'         => ['access'=>'everybody', 'default'=>false],
   'width'          => ['access'=>'everybody', 'default'=>false],
   'expert'         => ['access'=>'everybody', 'default'=>false],
+  'people'         => ['access'=>'everybody', 'default'=>false],
 
   'last_filters_conf' => true,
 );

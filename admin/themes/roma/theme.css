@@ -483,7 +483,8 @@ div.token-input-dropdown ul li.token-input-selected-dropdown-item {background-co
 .AddUserPopInContainer .AddIconTitle,
 .AddAlbumPopInContainer .AddIconTitle,
 .DeleteAlbumPopInContainer .DeleteIconTitle,
-.RenameAlbumPopInContainer .RenameAlbumTitle  {
+.RenameAlbumPopInContainer .RenameAlbumTitle,
+.modal-title-header  {
   color: #777;
 }
 .AddUserPopInContainer .AddUserInput,
@@ -988,7 +989,7 @@ table.qsearch_help_table td {
 .afterUploadActions a.secondary_button:hover {background-color: #ffa744;color: #3C3C3C;}
 
 
-.font-checkbox {color: #898888;}
+.font-checkbox, #action_multi_fields .mf-label {color: #898888;}
 .font-checkbox:hover {color: #ededed;}
 .font-checkbox:hover .icon-check-empty, .font-checkbox:hover .icon-check {color: #FF7700;}
 .font-checkbox .icon-check {color: #FFA646;}
@@ -1132,6 +1133,17 @@ li.plupload_delete a.remove-format:hover{color: #c0c0c0;}
 
 .pageNumberSelected {background-color: #b4b4b4;}
 #action_title .large, #action_author .large {background-color: #333; color: #fefefe;}
+#action_multi_fields input[type="text"], #action_multi_fields textarea, #action_multi_fields .selectize-input {background-color: #333; color: #fefefe; border-color: #787777a6}
+#action_multi_fields .mf-modes label:has(input:checked) {
+  background: #F4A83C;
+  border-bottom: 2px solid #C88A2F;
+  color: rgb(73, 60, 33);
+}
+#action_multi_fields .mf-modes label {
+  background: #333;
+  border-bottom: 2px solid #0000007a;
+  color: #898989;
+}
 #addFilter optgroup, #batchManagerGlobal option[disabled] {background-color: #555;}
 .dimension-cancel {background-color: #555 !important;}
 .pageNumberSelected {color: #777 !important; font-weight: bold;}
@@ -2235,6 +2247,17 @@ ul.jqtree-tree li.jqtree-ghost span.jqtree-line {
   background-color: #333 !important;
 }
 
+/* Modal */
+
+.modal-input {
+  color: #777;
+  background-color: #252525 !important;
+}
+
+.modal-footer-close:hover {
+  color: #e0e0e0;
+}
+
 /* Batch manager, unit mode */
 
 .elementEdit{
@@ -2349,6 +2372,9 @@ ul.jqtree-tree li.jqtree-ghost span.jqtree-line {
   background-color: #444444;
   color: #898888;
   border: 1px solid #666;
+}
+.filters-grid-note{
+  color: #aaa;
 }
 
 .filter-manager-options-container{
@@ -2467,6 +2493,7 @@ div.success .jGrowl-popup-icon,
 .errors,
 .info-error,
 .AddUserErrors,
+.modal-footer-error,
 .groupError,
 div.jGrowl div.jGrowl-notification.error,
 .PluginActionError label,
@@ -2481,6 +2508,7 @@ div.jGrowl div.jGrowl-notification.error,
 
 .errors,
 .AddUserErrors,
+.modal-footer-error,
 .AddAlbumErrors{
   border-left: 6px solid #FFC8C8; /*Banner*/
 }
@@ -2500,6 +2528,7 @@ div.jGrowl div.jGrowl-notification.error,
 
 .errors i,
 .AddUserErrors:before,
+.modal-footer-error::before,
 .groupError::before,
 div.error .jGrowl-popup-icon,
 .PluginActionError label::before {
@@ -2570,4 +2599,46 @@ div.error .jGrowl-popup-icon,
 
 .messages a:hover{
   color: #E4EEFF;
+}
+
+/* People */
+
+.people-page .people-selection-controller a {
+  background-color: #333;
+}
+
+.people-page .people-selection-controller p {
+  color: #c1c1c1;
+}
+
+.people-page .people-card-selected .people-card-name,
+.people-page .people-card-selected i.people-card-header {
+  color: #3c3c3c;
+}
+
+.people-page .people-card-selected .people-card-check {
+  background-color: #c76a23;
+  border-color: #c76a23;
+}
+
+/* same color as the selection list of the tags */
+.people-page .people-selection-list {
+  color: #c0c0c0;
+}
+
+/* Global search */
+.gsearch-item-icon,
+.gsearch-item-badge,
+.gsearch-tab-count:not(:empty) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.gsearch-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.gsearch-item:hover,
+.gsearch-item.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
 }

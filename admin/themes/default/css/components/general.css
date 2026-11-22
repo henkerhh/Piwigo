@@ -19,6 +19,10 @@ or
 	align-items: baseline;
 	cursor: pointer;
     margin-right: 10px;
+    transition: all 125ms ease-out;
+}
+.head-button-2 p {
+  transition: all 125ms ease-out;
 }
 
 .head-button-1:active, .head-button-2:active {
@@ -274,6 +278,7 @@ Info
 .messages,
 #photosAddContent .infos,
 .AddUserErrors,
+.modal-footer-error,
 .AddAlbumErrors, 
 .EditUserErrors, 
 .update-password-fail, 
@@ -289,7 +294,8 @@ Info
   border-radius:0px;
 }
 
-.AddUserErrors{
+.AddUserErrors,
+.modal-footer-error{
   margin:10px 0;
 }
 
