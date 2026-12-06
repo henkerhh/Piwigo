@@ -272,6 +272,12 @@ array(
   'files' => array('include\functions.inc.php (get_pwg_themes)'),
 ),
 array(
+  'name' => 'get_setup_steps',
+  'type' => 'trigger_change',
+  'vars' => array('array', 'steps'),
+  'files' => array('install/install_extra.php'),
+),
+array(
   'name' => 'get_thumbnail_title',
   'type' => 'trigger_change',
   'vars' => array('string', 'title', 'array', 'info'),
@@ -842,10 +848,24 @@ array(
   'infos' => 'New in 17',
 ),
 array(
-  'name' => 'loc_end_people',
+  'name' => 'loc_end_admin_people',
   'type' => 'trigger_notify',
   'vars' => array(),
   'files' => array('admin\people.php'),
+  'infos' => 'New in 17',
+),
+array(
+  'name' => 'loc_begin_people',
+  'type' => 'trigger_notify',
+  'vars' => array(),
+  'files' => array('people.php'),
+  'infos' => 'New in 17',
+),
+array(
+  'name' => 'loc_end_people',
+  'type' => 'trigger_notify',
+  'vars' => array(),
+  'files' => array('people.php'),
   'infos' => 'New in 17',
 ),
 array(

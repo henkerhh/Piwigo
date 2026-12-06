@@ -793,6 +793,13 @@ $conf['tags_default_display_mode'] = 'cloud';
 // tag_letters_column_number: how many columns to display tags by letter
 $conf['tag_letters_column_number'] = 4;
 
+// people_per_page: number of people displayed per page in the gallery
+$conf['people_per_page'] = 60;
+
+// related_people_items_number: number of related people to show on the
+// page of a person. Only the most represented people will be shown
+$conf['related_people_items_number'] = 20;
+
 // +-----------------------------------------------------------------------+
 // | Related albums                                                        |
 // +-----------------------------------------------------------------------+
@@ -1064,11 +1071,13 @@ $conf['tiff_representative_ext'] = 'png';
 $conf['upload_form_all_types'] = false;
 
 // Size of chunks, in kilobytes. Fast connections will have better
-// performances with high values, such as 5000. Must be smaller than the PHP
-// setting upload_max_filesize (2M by default). Each chunk is a request, and
-// each request reads the upload buffer directory: bigger chunks mean much
-// less work for the server on large files.
-$conf['upload_form_chunk_size'] = 2000;
+// performances with high values, such as 5000. Each chunk is one HTTP
+// request, so it must fit within every limit on the way: nginx
+// client_max_body_size (1m by default), PHP upload_max_filesize (2M by
+// default) and post_max_size (8M by default). Each request reads the upload
+// buffer directory: bigger chunks mean much less work for the server on large
+// files, so raise this value if your web server allows it.
+$conf['upload_form_chunk_size'] = 900;
 
 // Maximum size for a file in the upload form, in megabytes.
 $conf['upload_form_max_file_size'] = 1000;
